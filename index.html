@@ -199,7 +199,8 @@ input[disabled]{opacity:.7;cursor:not-allowed}
 </div></fieldset>
 <label>Full name<input id="name" autocomplete="name" maxlength="80" required></label>
 <label>Phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" required></label>
-<label class="full">Email address<input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required></label>
+<label>Email address<input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required></label>
+<label>Gender<select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label>
 <label class="po">Faculty<input id="faculty" maxlength="80" placeholder="e.g. Science" required></label>
 <label class="po">Department<input id="department" maxlength="80" placeholder="e.g. Computer Science" required></label>
 <label class="po">Level<select id="level" required><option value="">Select your level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>600 Level</option></select></label>
@@ -378,6 +379,7 @@ $("#form").addEventListener("submit",function(e){
   name:$("#name").value.trim().replace(/\s+/g," "),
   phone:normPhone($("#phone").value),
   email:$("#email").value.trim().toLowerCase(),
+  gender:$("#gender").value,
   faculty:spec?"":$("#faculty").value.trim(),
   department:spec?"":$("#department").value.trim(),
   level:spec?"":$("#level").value,
@@ -387,6 +389,7 @@ $("#form").addEventListener("submit",function(e){
  if(data.name.length<2){err.textContent="Please enter your full name.";return}
  if(!data.phone){err.textContent="Please enter a valid Nigerian phone number.";return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){err.textContent="Please enter a valid email address.";return}
+ if(!data.gender){err.textContent="Please select your gender.";return}
  if(!spec){
   if(data.faculty.length<2){err.textContent="Please enter your faculty.";return}
   if(data.department.length<2){err.textContent="Please enter your department.";return}
